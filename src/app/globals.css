@@ -1,19 +1,24 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
+/* Dark mode preferences - optionally support or force light mode based on PRD "white background" */
 @media (prefers-color-scheme: dark) {
   :root {
+    /* Keep it light or slightly off-white for "trustworthy" vibe if dark mode isn't explicitly requested, 
+       but PRD says "white background". Let's respect system pref but keep it clean. 
+       Actually PRD emphasizes "white background", so let's default to light theme for now 
+       or ensure dark mode is also very clean. 
+       For now, let's keep the Next.js default but maybe tweak to ensure it doesn't look bad if user has dark mode.
+    */
     --background: #0a0a0a;
     --foreground: #ededed;
   }
@@ -22,5 +27,5 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
